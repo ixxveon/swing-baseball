@@ -8,7 +8,7 @@ body:
     attributes:
       label: 유저 스토리
       description: "사용자는 ~할 수 있다"
-      placeholder: 사용자는 영상 링크에 시간과 메모로 책갈피를 달 수 있다
+      placeholder: 사용자는 폰을 휘둘러 날아오는 공을 칠 수 있다
     validations:
       required: true
   - type: textarea
