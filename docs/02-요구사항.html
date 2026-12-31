@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02. 요구사항 — 폰으로 휘두르는 야구 게임 (가칭)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --card: #fff; --text: #1f2328; --muted: #656d76;
+    --line: #e4e4e0; --accent: #2f6f4f; --accent-soft: #e8f2ec; --warn: #fff4e0; --warn-line: #e8b65a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#161817; --card:#1f2221; --text:#e6e6e3; --muted:#9a9f9c; --line:#333735;
+      --accent:#7cc39c; --accent-soft:#22332a; --warn:#33291a; --warn-line:#a37c3a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; line-height:1.7; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+  .badge { display:inline-block; background:var(--warn); border:1px solid var(--warn-line);
+    padding:6px 12px; border-radius:6px; font-size:14px; }
+  h1 { font-size: 30px; margin: 16px 0 4px; letter-spacing:-0.5px; }
+  .sub { color: var(--muted); margin:0 0 24px; }
+  .hero { background:var(--accent-soft); border-left:4px solid var(--accent); padding:18px 22px;
+    border-radius:8px; font-size:18px; font-weight:600; margin: 24px 0 8px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding: 24px 28px; margin: 20px 0; }
+  h2 { font-size: 20px; margin: 0 0 14px; }
+  h2 .n { color: var(--accent); margin-right: 6px; }
+  h3 { font-size: 15px; margin: 18px 0 6px; }
+  table { width:100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align:left; padding: 9px 10px; border-bottom:1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight:600; font-size: 13px; }
+  .meta td:first-child { color: var(--muted); width: 140px; }
+  .analogy { color: var(--muted); font-size: 14.5px; border-left:3px solid var(--line); padding-left:12px; margin: 12px 0 0; }
+  .tip { background: var(--accent-soft); padding: 10px 14px; border-radius: 6px; font-size: 14.5px; margin-top: 14px; }
+  ol, ul { padding-left: 22px; margin: 6px 0; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid h3 { margin: 0 0 6px; }
+  .pending { color: var(--warn-line); font-weight: 600; }
+  code { background: var(--bg); padding: 1px 5px; border-radius: 4px; font-size: 13.5px; }
+  .flow { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin: 12px 0 4px; font-size:14px; }
+  .flow span { background: var(--bg); border:1px solid var(--line); padding: 6px 10px; border-radius: 6px; }
+  .flow b { color: var(--muted); }
+  .chat { border:1px solid var(--line); border-radius:8px; padding: 14px 16px; margin-top: 12px; font-size: 15px; }
+  .chat .q { font-weight: 600; margin-bottom: 8px; }
+  .chat .a { background: var(--accent-soft); padding: 10px 12px; border-radius: 6px; }
+  .chat .src { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+  .rest td { color: var(--muted); }
+  .key { background: var(--warn); }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } section { padding: 18px; } }
+  pre { background: var(--bg); padding: 12px 14px; border-radius: 6px; font-family: inherit; font-size: 15px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>02. 요구사항 — 폰으로 휘두르는 야구 게임 (가칭)</h1>
+<p class="badge">무엇을 만들지, 어디까지 만들지 정하는 문서입니다. 어떤 기술로 만들지는 4단계 아키텍처에서 정합니다.</p>
+<table>
+<tr><th>항목</th><th>내용</th></tr>
+<tr><td>문서 상태</td><td>초안 (v0.1), 가연 확인 전</td></tr>
+<tr><td>작성일</td><td>2026-12-31</td></tr>
+<tr><td>앞 문서</td><td>01-기획서</td></tr>
+</table>
+<section>
+<h2><span class="n">1</span>이번에 정한 것</h2>
+<table>
+<tr><th>정한 것</th><th>결정</th><th>이유</th></tr>
+<tr><td>혼자 할 때 랭킹</td><td>3아웃까지 낸 점수. 같으면 최고 비거리가 긴 사람이 위</td><td>진짜 야구 같고, 잘 치면 계속 칠 수 있다</td></tr>
+<tr><td>친구 대결 길이</td><td>3회 기본, 7회 선택</td><td>7회는 한 사람이 공을 100개쯤 던져야 해서 기본으로는 힘들다</td></tr>
+<tr><td>구종</td><td>직구, 커브, 체인지업 3가지</td><td>타이밍으로 판정하는 게임이라, 속도가 다른 공이어야 치는 느낌이 달라진다</td></tr>
+<tr><td>수비</td><td>잡을 확률과 실책을 넣는다</td><td>잘 맞은 공도 잡힐 수 있어야 야구답다. 대신 잘 칠수록 안타 확률이 높다</td></tr>
+<tr><td>팀</td><td>하는 사람이 이름, 색, 동물을 직접 정한다</td><td>각자 마음에 드는 팀으로 할 수 있고, 게임에 실제 구단을 넣지 않아도 된다</td></tr>
+<tr><td>번트</td><td>MVP 다음에</td><td>살짝 갖다 대는 동작을 폰이 느끼는지 먼저 테스트해야 한다</td></tr>
+<tr><td>AI 해설</td><td>나중에</td><td>휘두르면 바로 반응하는 재미가 먼저다</td></tr>
+</table>
+</section>
+<section>
+<h2><span class="n">2</span>기능 목록</h2>
+<table>
+<tr><th>구분</th><th>기능</th></tr>
+<tr><td><b>꼭 (MVP)</b></td><td>F1 폰 연결, F2 연습 스윙, F3 컴퓨터 투수와 대결, F4 기록과 랭킹, F8 내 팀 만들기</td></tr>
+<tr><td><b>MVP 다음 목표</b></td><td>F5 폰으로 던지기, F6 친구와 대결, F7 번트</td></tr>
+<tr><td><b>있으면 좋음</b></td><td>QR 연결, AI 해설, 구종 추가 (슬라이더 등), 희생플라이, 병살, 투수 체력, 응원가</td></tr>
+<tr><td><b>안 함</b></td><td>회원가입, 카메라 인식, 실제 구단·선수 이름과 로고, 앱스토어 앱</td></tr>
+</table>
+<p>F1부터 F4까지와 F8만 되어도 혼자 할 수 있는 게임 하나가 완성된다.</p>
+</section>
+<section>
+<h2><span class="n">3</span>꼭 만들 기능 (MVP)</h2>
+<h3>F1. 폰 연결</h3>
+<p><b>사용자는 PC에 뜬 숫자 코드를 폰에 입력해서 폰을 배트로 연결할 수 있다.</b></p>
+<ul>
+<li>PC에서 게임을 열면 짧은 주소와 숫자 코드 4자리가 뜬다.</li>
+<li>폰에서 코드가 맞으면 두 화면에 모두 "연결됐어요"가 뜬다.</li>
+<li>코드가 틀리면 "코드를 다시 확인해 주세요"라고 알려 준다. 5번 틀리면 1분 동안 입력할 수 없다.</li>
+<li>이미 폰이 연결된 방에는 다른 폰이 들어올 수 없다.</li>
+<li>폰이 잠깐 끊겼다가 돌아오면 원래 방으로 다시 연결된다.</li>
+<li>게임이 끝나면 코드를 없앤다.</li>
+</ul>
+<h3>F2. 안전 안내와 연습 스윙</h3>
+<p><b>사용자는 연습 스윙 3번으로 자기 힘에 맞는 기준을 만들 수 있다.</b></p>
+<ul>
+<li>시작하기 전에 "폰을 꼭 쥐고, 주변을 확인하세요"를 보여 주고, 확인을 눌러야 넘어간다.</li>
+<li>센서를 허락하지 않으면 켜는 방법을 알려 준다.</li>
+<li>연습 스윙 3번이 끝나야 경기를 시작할 수 있다.</li>
+<li>경기 중 연습 때보다 훨씬 센 스윙이 나오면 기준을 올린다. 연습을 일부러 살살 하는 꼼수를 막기 위해서다.</li>
+</ul>
+<h3>F3. 컴퓨터 투수와 대결</h3>
+<p><b>사용자는 날아오는 공에 맞춰 폰을 휘둘러 칠 수 있다.</b></p>
+<ul>
+<li>공이 날아오는 동안의 스윙만 인정한다.</li>
+<li>3아웃이 되면 경기가 끝나고 점수와 최고 비거리를 보여 준다.</li>
+<li>화면에 전광판처럼 점수, 볼카운트, 아웃, 주자를 보여 준다.</li>
+<li>칠 때마다 "홈런!!", "헛스윙~" 같은 미리 써 둔 멘트를 띄운다.</li>
+</ul>
+<p><b>1단계: 어떤 타구가 나오나</b> (타이밍과 세기로 정한다)</p>
+<table>
+<tr><th>타이밍</th><th>세기</th><th>타구</th></tr>
+<tr><td>정확함</td><td>셈</td><td>담장을 넘어가거나 외야로 멀리 감</td></tr>
+<tr><td>정확함</td><td>보통</td><td>외야 앞에 떨어짐</td></tr>
+<tr><td>정확함</td><td>약함</td><td>땅으로 굴러감</td></tr>
+<tr><td>살짝 어긋남</td><td>상관없음</td><td>내야에 높이 뜨거나 땅으로 굴러감</td></tr>
+<tr><td>더 어긋남</td><td>상관없음</td><td>파울</td></tr>
+<tr><td>많이 어긋나거나 안 휘두름</td><td>상관없음</td><td>스트라이크</td></tr>
+</table>
+<p><b>2단계: 수비가 잡나</b> (서버가 확률로 정한다)</p>
+<table>
+<tr><th>타구</th><th>잡힐 확률 (예시, 해 보며 조절)</th><th>잡히면</th><th>안 잡히면</th></tr>
+<tr><td>담장을 넘어감</td><td>0%</td><td></td><td>홈런</td></tr>
+<tr><td>외야로 멀리 감</td><td>40%</td><td>외야플라이 아웃</td><td>2루타나 3루타</td></tr>
+<tr><td>외야 앞에 떨어짐</td><td>25%</td><td>외야플라이 아웃</td><td>1루타</td></tr>
+<tr><td>내야에 높이 뜸</td><td>95%</td><td>내야플라이 아웃</td><td>1루타</td></tr>
+<tr><td>땅으로 굴러감</td><td>70%</td><td>땅볼 아웃</td><td>내야안타</td></tr>
+</table>
+<ul>
+<li>수비가 잡을 공을 가끔 놓친다(예시 3%). 이때는 안타가 아니라 <b>실책</b>이고, 타자와 주자가 한 베이스씩 간다.</li>
+<li>확률은 화면이 아니라 서버에서 계산한다. 화면에서 결과를 고치는 것을 막기 위해서다.</li>
+</ul>
+<ul>
+<li>스트라이크 3개면 삼진 아웃이다. 파울은 스트라이크로 세지만, 파울로 삼진이 되지는 않는다.</li>
+<li>주자는 타자가 간 만큼 움직인다. 1루타면 모두 한 베이스, 홈런이면 모두 홈으로 들어온다. 아웃이 되면 주자는 그대로 있다.</li>
+</ul>
+<p><b>컴퓨터 투수의 구종</b></p>
+<table>
+<tr><th>구종</th><th>구속 (예시, 해 보며 조절)</th><th>치는 느낌</th></tr>
+<tr><td>직구</td><td>140~150km/h</td><td>빨라서 늦으면 놓친다</td></tr>
+<tr><td>커브</td><td>110~120km/h</td><td>크게 휘면서 떨어진다. 기다려야 한다</td></tr>
+<tr><td>체인지업</td><td>120~130km/h</td><td>직구처럼 보이는데 느리다</td></tr>
+</table>
+<ul>
+<li>처음에는 직구만 던지고, 타자가 점수를 내면 커브와 체인지업을 섞는다.</li>
+<li>구종은 미리 알려 주지 않고, 결과가 나온 뒤에 "체인지업 124km/h"처럼 보여 준다.</li>
+<li>컴퓨터 투수는 스트라이크만 던진다. 볼과 볼넷은 투수 기능(F5)을 만들 때 넣는다.</li>
+</ul>
+<h3>F4. 기록과 랭킹</h3>
+<p><b>사용자는 닉네임을 적어 기록을 남기고 순위를 볼 수 있다.</b></p>
+<ul>
+<li>경기가 끝나면 닉네임(2~10자)을 적고 점수를 저장한다. 저장하지 않고 넘어갈 수도 있다.</li>
+<li>랭킹은 점수가 높은 순서로 10위까지 보여 주고, 방금 한 내 순위도 알려 준다.</li>
+<li>점수는 서버가 계산한 것만 저장한다. 화면에서 점수를 고쳐 보내는 것을 막기 위해서다.</li>
+<li>로그인이 없으므로 같은 닉네임을 여러 사람이 쓸 수 있다.</li>
+</ul>
+<h3>F8. 내 팀 만들기</h3>
+<p><b>사용자는 팀 이름, 유니폼 색, 동물을 골라 내 팀을 만들 수 있다.</b></p>
+<ul>
+<li>팀 이름은 2~8자로 직접 적는다. 안 적으면 "호랑이 팀"처럼 고른 동물로 저절로 붙는다.</li>
+<li>유니폼 색은 두 개를 고른다. 폰 화면도 이 색으로 바뀐다.</li>
+<li>동물은 호랑이, 곰, 사자, 독수리, 갈매기, 공룡, 고양이, 강아지, 여우와 마법사 중에서 고른다. 그림은 직접 새로 만든다.</li>
+<li>어떤 팀을 만들어도 능력은 똑같다.</li>
+<li>만든 팀은 그 PC의 브라우저가 기억해서 다음에 다시 만들지 않아도 된다.</li>
+<li>직접 적은 팀 이름은 내 화면과 친구 대결 화면에만 보인다. 모두가 보는 랭킹에는 닉네임과 동물 그림만 보인다.</li>
+<li>게임, 소개 글, 스크린샷에는 실제 구단의 이름과 로고를 넣지 않는다.</li>
+</ul>
+</section>
+<section>
+<h2><span class="n">4</span>MVP 다음 목표</h2>
+<h3>F5. 폰으로 던지기</h3>
+<p><b>사용자는 구종과 코스를 고르고 던지는 시늉으로 공을 던질 수 있다.</b></p>
+<ul>
+<li>폰을 놓지 말라는 안내를 먼저 보여 준다.</li>
+<li>구종은 컴퓨터 투수와 같은 직구, 커브, 체인지업 중에서 고른다.</li>
+<li>연습 던지기로 자기 기준을 맞춘다. 연습 스윙과 기준을 따로 둔다.</li>
+<li>던질 때마다 게임 구속을 보여 주고, 최고 구속과 평균자책점을 기록한다.</li>
+<li>실책으로 나간 주자가 낸 점수는 자책점으로 세지 않는다.</li>
+<li>스트라이크 존을 벗어난 공을 타자가 안 치면 볼이고, 볼 4개면 볼넷이다.</li>
+</ul>
+<h3>F6. 친구와 대결</h3>
+<p><b>사용자는 떨어져 있는 친구를 초대해 번갈아 던지고 칠 수 있다.</b></p>
+<ul>
+<li>초대 링크를 보내면 친구가 자기 PC에서 열고 들어온다.</li>
+<li>방을 만들 때 3회와 7회 중에 고른다. 처음에는 3회가 선택되어 있다.</li>
+<li>3아웃이면 공격과 수비를 바꾼다.</li>
+<li>마지막 회 말 공격 팀이 이기고 있으면 바로 끝난다. 끝내기도 있다.</li>
+<li>동점이면 연장 1회를 하고, 그래도 같으면 무승부다.</li>
+<li>한 회가 끝났을 때 10점 차가 나면 콜드게임으로 끝난다.</li>
+<li>투수가 15초 안에 던지지 않으면 볼 1개를 준다.</li>
+<li>두 사람의 유니폼 색이 비슷하면 초대받은 사람이 두 번째 색을 입는다.</li>
+<li>결과는 두 사람 화면에 모두 뜬다.</li>
+<li>친구가 나가면 남은 사람에게 알려 주고 잠시 기다린다.</li>
+</ul>
+<h3>F7. 번트</h3>
+<p><b>사용자는 번트 버튼을 누르고 폰을 살짝 갖다 대서 주자를 보낼 수 있다.</b></p>
+<ul>
+<li>공이 오기 전에 폰의 번트 버튼을 눌러야 번트로 인정한다. 살살 휘두른 것과 구분하기 위해서다.</li>
+<li>성공하면 타자는 대부분 아웃되고, 주자가 한 베이스씩 간다.</li>
+<li>만들기 전에 살짝 갖다 대는 동작을 폰이 느끼는지 테스트한다.</li>
+</ul>
+</section>
+<section>
+<h2><span class="n">5</span>넣지 않는 야구 규칙</h2>
+<table>
+<tr><th>규칙</th><th>이유</th></tr>
+<tr><td>도루, 견제사, 보크</td><td>주자는 타자가 쳤을 때만 움직인다</td></tr>
+<tr><td>몸에 맞는 공</td><td>화면 속 공이라 피할 수 없다</td></tr>
+<tr><td>체크 스윙</td><td>휘두르다 멈춘 것을 폰이 정확히 알기 어렵다</td></tr>
+<tr><td>낫아웃</td><td>포수가 공을 놓치는 일이 없다</td></tr>
+<tr><td>인필드플라이</td><td>병살이 없어서 필요 없다</td></tr>
+<tr><td>선수 교체, 대타</td><td>선수가 한 명이다</td></tr>
+</table>
+</section>
+<section>
+<h2><span class="n">6</span>품질 기준</h2>
+<table>
+<tr><th>무엇</th><th>기준</th><th>확인 방법</th></tr>
+<tr><td>인식</td><td>스윙 10번 중 9번 이상 느낀다</td><td>사람과 폰을 바꿔 가며 측정</td></tr>
+<tr><td>쉬움</td><td>1분 안에 연결하고 첫 스윙을 한다</td><td>사용자 테스트에서 시간 측정</td></tr>
+<tr><td>기기</td><td>아이폰 Safari와 갤럭시 Chrome에서 된다</td><td>실제 폰으로 확인</td></tr>
+<tr><td>반응 속도</td><td>목표 숫자는 아키텍처에서 정한다</td><td>서울 서버에 올려서 측정</td></tr>
+<tr><td>보안</td><td>https로만 접속한다</td><td>배포 후 확인</td></tr>
+</table>
+</section>
+<section>
+<h2><span class="n">7</span>아직 안 정한 것</h2>
+<table>
+<tr><th>정할 것</th><th>언제</th></tr>
+<tr><td>타이밍, 세기, 수비 확률의 정확한 숫자</td><td>개발하면서 직접 쳐 보고 조절</td></tr>
+<tr><td>실시간 통신 방식과 기술 스택</td><td>아키텍처</td></tr>
+</table>
+</section>
+</div>
+</body>
+</html>
